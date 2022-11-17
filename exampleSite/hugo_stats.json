@@ -1,0 +1,24 @@
+{
+  "htmlElements": {
+    "tags": [
+      "a",
+      "article",
+      "div",
+      "h1",
+      "head",
+      "header",
+      "hr",
+      "html",
+      "li",
+      "meta",
+      "p",
+      "script",
+      "title",
+      "ul"
+    ],
+    "classes": [
+      "title"
+    ],
+    "ids": null
+  }
+}

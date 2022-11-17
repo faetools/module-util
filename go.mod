@@ -1,0 +1,3 @@
+module github.com/faetools/module-util
+
+go 1.19

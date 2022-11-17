@@ -1,0 +1,27 @@
+{{/*
+	Unfortunately, Hugo does not handle nested shortcodes well,
+	especialy when there can be markdown text, shortcodes or both in the .Inner of the parent shortcode.
+	We are therefore splitting the content into lines, rendering as markdown what is simple text,
+	leave HTML as is (since we assume it comes from a shortcode), and wrap paragraphs in paragraph tags.
+*/}}
+{{ $lines := slice }}
+
+{{ range split .Inner "\n\n" }}
+	{{ $line := trim . "\n\t" }}
+
+	{{ if not (strings.HasPrefix $line "<") }}
+		{{ $line = $line | $.Page.RenderString }}
+	{{ end }}
+
+	{{ $line = trim $line "\n" }}
+
+	{{ if $line }}
+		{{ if not (strings.HasPrefix $line "<") }}
+			{{ $line = . | printf "<p>%s</p>" }}
+		{{ end }}
+
+		{{ $lines = $lines | append $line }}
+	{{ end }}
+{{ end }}
+
+{{ delimit $lines "" | safeHTML }}
