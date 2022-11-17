@@ -10,6 +10,14 @@
 	{{ $line := trim . "\n\t" }}
 
 	{{ if not (strings.HasPrefix $line "<") }}
+		{{/*
+			Escape escaped shortcodes once again
+			(they were unescaped when getting .Inner)
+		*/}}
+		{{ $line = replace $line "{{< " "{{</* " }}
+		{{ $line = replace $line " >}}" " */>}}" }}
+
+		{{/* Render markdown */}}
 		{{ $line = $line | $.Page.RenderString }}
 	{{ end }}
 
