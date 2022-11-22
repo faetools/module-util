@@ -3,14 +3,18 @@
     "tags": [
       "a",
       "article",
+      "code",
       "div",
       "h1",
+      "h2",
+      "h3",
       "head",
       "header",
       "hr",
       "html",
       "li",
       "meta",
+      "nav",
       "p",
       "script",
       "title",
@@ -19,6 +23,10 @@
     "classes": [
       "title"
     ],
-    "ids": null
+    "ids": [
+      "TableOfContents",
+      "my-heading",
+      "my-subheading"
+    ]
   }
 }
