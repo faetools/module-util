@@ -5,7 +5,8 @@
 	leave HTML as is (since we assume it comes from a shortcode), and wrap paragraphs in paragraph tags.
 */}}
 {{ $lines := slice }}
-{{ $optBlock := dict "display" "block" }}
+{{ $opts := dict "display" (.Display | default "block") }}
+{{ $rawHTMLPlaceholder := "<!-- raw HTML omitted -->" }}
 
 {{/* Minify any HTML so that we don't incorrectly split it up */}}
 {{ $inner := .Inner }}
@@ -17,6 +18,8 @@
 	{{ $line := trim . "\n\t" }}
 
 	{{ if not (strings.HasPrefix $line "<") }}
+		{{ $rawHTML := . | findRE "<[^>]+>" }}
+
 		{{/*
 			Escape escaped shortcodes once again
 			(they were unescaped when getting .Inner)
@@ -31,12 +34,21 @@
 		{{ end }}
 
 		{{/* Render markdown */}}
-		{{ $line = $line | $.Page.RenderString $optBlock }}
+		{{ $line = $line | $.Page.RenderString $opts }}
+
+		{{/* put omitted HTML back in */}}
+		{{ range $rawHTML }}
+			{{ $line = replace $line $rawHTMLPlaceholder . 1 }}
+		{{ end }}
+
+		{{ if in $line $rawHTMLPlaceholder }}
+			{{ errorf "failed to put back omitted HTML in nested-inner: %q" $line }}
+		{{ end }}
 
 		{{ if $hasSC }}
 			{{ $line = replace $line `{\{&lt;` `{{&lt;` }}
 		{{ end }}
-	{{ end }}
+	{{ end }}{{/* else we assume it is already fully rendered */}}
 
 	{{ $lines = $lines | append (trim $line "\n") }}
 {{ end }}
