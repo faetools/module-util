@@ -1,0 +1,32 @@
+{
+  "htmlElements": {
+    "tags": [
+      "a",
+      "article",
+      "code",
+      "div",
+      "h1",
+      "h2",
+      "h3",
+      "head",
+      "header",
+      "hr",
+      "html",
+      "li",
+      "meta",
+      "nav",
+      "p",
+      "script",
+      "title",
+      "ul"
+    ],
+    "classes": [
+      "title"
+    ],
+    "ids": [
+      "TableOfContents",
+      "my-heading",
+      "my-subheading"
+    ]
+  }
+}
