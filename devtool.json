@@ -1,0 +1,10 @@
+{
+	"coverage": 0,
+	"devtoolVersion": "v0.0.0-20261216201131-cf72725ccc08",
+	"kind": "hugo",
+	"private": true,
+	"tools": {
+		"hugo": "v0.172.3",
+		"sass": "v1.109.0"
+	}
+}
