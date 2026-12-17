@@ -1,11 +1,11 @@
 {
 	"coverage": 0,
-	"devtoolVersion": "v0.0.0-20261216223906-c0904a5ed074",
+	"devtoolVersion": "v0.0.0-20261216231552-7ce7c524c9f2",
 	"kind": "hugo",
 	"private": true,
 	"tools": {
 		"hugo": "v0.172.3",
-		"sass": "v2.0.0",
+		"sass": "v2.1.0",
 		"sass-migrator": "v2.7.0"
 	}
 }
