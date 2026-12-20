@@ -40,7 +40,9 @@
 			{{ if $rest }}
 				{{ $map = partial "html-map-recursive" (dict
 					"Map" $map
-					"Rest" $rest) }}
+					"Rest" $rest
+				)
+				}}
 			{{ end }}
 		{{ else }}
 			{{ $pattern := printf `(?sU)^<%s([^>]*)>` $tag }}
@@ -71,7 +73,9 @@
 				{{ if $rest }}
 					{{ $map = partial "html-map-recursive" (dict
 						"Map" $map
-						"Rest" $rest) }}
+						"Rest" $rest
+					)
+					}}
 				{{ end }}
 			{{ else }}
 				{{ errorf "Unexpected content in featured section: %s, cant't find %s" $rest $pattern }}
