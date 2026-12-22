@@ -1,3 +1,16 @@
+{{- /*
+html-map-recursive adds to Map, the scratch html-map fills, the element
+Rest starts with and then, in turn, each element after it, and returns Map.
+Each element is a map of raw, its HTML, tagName, its attributes by name
+and, where it has an end tag, content, its inner HTML mapped by html-map.
+Map lists it under its tag name and under elements, and holds the first of
+each name as that name with _first. It stops at text outside an element,
+and fails where Rest starts with a tag it cannot match.
+
+Map     *maps.Scratch
+Rest    string
+returns *maps.Scratch
+*/ -}}
 {{ $map := .Map }}
 {{ $rest := .Rest | replaceRE `^\s+|\s+$` "" }}
 
