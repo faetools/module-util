@@ -1,3 +1,19 @@
+{{- /*
+html-map-recursive adds to Map, the scratch html-map fills, the element
+Rest starts with and then, in turn, each element after it, and returns Map.
+Each element is a map of raw, its HTML, tagName, its attributes by name
+and, where it has an end tag, content, its inner HTML mapped by html-map.
+Its end tag is the one that closes it: the first after which there are as
+many end tags of its name as start tags, self-closing ones aside, so an
+element of the same name inside it does not end it. Map lists it under its
+tag name and under elements, and holds the first of each name as that name
+with _first. It stops at text outside an element, and fails where Rest
+starts with a tag it cannot match.
+
+Map     *maps.Scratch
+Rest    string
+returns *maps.Scratch
+*/ -}}
 {{ $map := .Map }}
 {{ $rest := .Rest | replaceRE `^\s+|\s+$` "" }}
 
@@ -8,11 +24,30 @@
 		{{/* Get the next tag. */}}
 		{{ $tag := $rest | replaceRE `(?s)^<([^ >]+).*` "$1" }}
 
-		{{/* Get the tag with its content. */}}
-		{{ $pattern := printf `(?sU)^<%s([^>]*)>(.*)</%s>` $tag $tag }}
-		{{ with findRE $pattern $rest }}
+		{{/* Get the tag with its content, up to the end tag that closes it: count the start tags of its name, self-closing ones aside, until there are as many end tags. */}}
+		{{ $endTag := printf "</%s>" $tag }}
+		{{ $startPattern := printf `<%s(?:\s[^>]*)?>` $tag }}
+		{{ $pieces := split $rest $endTag }}
+		{{ $depth := 0 }}
+		{{ $raw := "" }}
+		{{ $closed := false }}
+		{{ range first (sub (len $pieces) 1) $pieces }}
+			{{ range findRE $startPattern . }}
+				{{ if not (strings.HasSuffix . "/>") }}
+					{{ $depth = add $depth 1 }}
+				{{ end }}
+			{{ end }}
+			{{ $depth = sub $depth 1 }}
+			{{ $raw = print $raw . $endTag }}
+			{{ if le $depth 0 }}
+				{{ $closed = true }}
+				{{ break }}
+			{{ end }}
+		{{ end }}
+
+		{{ if $closed }}
+			{{ $pattern := printf `(?s)^<%s([^>]*)>(.*)</%s>$` $tag $tag }}
 			{{ $html := newScratch }}
-			{{ $raw := index . 0 }}
 			{{ $html.Set "raw" (safeHTML $raw) }}
 			{{ $html.Set "tagName" $tag }}
 

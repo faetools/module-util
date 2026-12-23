@@ -1,3 +1,14 @@
+{{- /*
+html-map returns a map of the HTML it is given: raw, the HTML; elements,
+its elements in order; and, by tag name, those of that name and, as the
+name with _first, the first of them. Each element is a map of raw, its
+HTML, tagName, its attributes by name and, where it has an end tag,
+content, its inner HTML mapped in turn. It maps no element after the first
+text outside one.
+
+.       string
+returns map[string]any
+*/ -}}
 {{ $map := newScratch }}
 {{ $map.Set "raw" (safeHTML .) }}
 
