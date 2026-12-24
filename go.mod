@@ -2,4 +2,4 @@ module github.com/faetools/module-util
 
 go 1.23.2
 
-require github.com/faetools/module-helpers v0.0.0-20261224170355-55c9963e0111 // indirect
+require github.com/faetools/module-helpers v0.0.0-20261224224903-417f8cb652b6 // indirect
