@@ -1,6 +1,5 @@
 {
-	"coverage": 0,
-	"devtoolVersion": "v0.0.0-20261224221952-8eef931b102f",
+	"devtoolVersion": "v0.0.0-20261226192308-861c7306169c",
 	"kind": "hugo",
 	"private": true,
 	"tools": {

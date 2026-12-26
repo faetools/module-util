@@ -66,6 +66,10 @@ says.
   output, not a failure: read them, and commit them with the work where they
   follow from it, or on their own where they are drift an earlier run left
   behind.
+- A pull request runs `.github/workflows/test.yml`: `make ci`, which is
+  `make ready` and then `make verify`, which fails on a file left
+  unregenerated or unformatted. It is
+  generated whole, so a check of your own goes in a workflow beside it.
 - One commit per piece of work, not one per session.
 - Push each commit as soon as it is made.
 - Open the pull request yourself once there is something to review. Do not
