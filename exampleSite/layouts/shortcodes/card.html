@@ -1,0 +1,17 @@
+{{- /*
+card shows its inner content as a card: the first image on top, the first
+heading below it, then its paragraphs.
+
+inner template.HTML
+*/ -}}
+{{ $map := partial "inner-map" (dict "Inner" .Inner "Page" .Page) }}
+<div class="card">
+	{{ range $map.p }}
+		{{ with .content.img_first }}{{ .raw }}{{ end }}
+	{{ end }}
+	{{ with $map.h2_first }}<strong id="{{ .id }}">{{ .content.raw }}</strong>{{ end }}
+	{{ range $map.p }}
+		{{ if not .content.img }}{{ .raw }}{{ end }}
+	{{ end }}
+	<small>Made of {{ range $i, $e := $map.elements }}{{ if $i }}, {{ end }}{{ $e.tagName }}{{ end }}</small>
+</div>
