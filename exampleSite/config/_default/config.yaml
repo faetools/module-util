@@ -1,0 +1,6 @@
+title: Example Util Site
+module:
+  imports:
+    - path: github.com/faetools/module-util
+build:
+  writeStats: true
