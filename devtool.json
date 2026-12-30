@@ -1,9 +1,9 @@
 {
 	"description": "Hugo module that maps the content of a shortcode by element, so that a template can place its images, headings and text.",
-	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
+	"coverage": 100,
+	"devtoolVersion": "v0.0.0-20261229235755-2bc2d5f25308",
 	"kind": "hugo",
 	"reviewed": "2026-12-30T22:40:14Z",
-	"private": true,
 	"tools": {
 		"gotmplfmt": "v0.5.0",
 		"hugo": "v0.173.2",
